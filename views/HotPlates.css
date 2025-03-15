@@ -1,0 +1,41 @@
+.theme-overview {
+  margin-bottom: 20px;
+}
+
+.theme-header {
+  display: flex;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.plate-group {
+  margin-bottom: 12px;
+}
+
+.plate-title {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.theme-number {
+  color: #f56c6c;
+  font-weight: 500;
+}
+
+.red-text {
+  color: #f56c6c;
+}
+
+:deep(.el-card__header) {
+  padding: 12px 16px;
+  background: #f5f7fa;
+}
+
+:deep(.el-table) {
+  --el-table-header-bg-color: #f5f7fa;
+  font-size: 13px;
+}
+
+:deep(.el-table--small) {
+  font-size: 12px;
+}
