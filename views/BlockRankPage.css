@@ -1,0 +1,68 @@
+.block-rank {
+  width: 100%;
+  height: 100%;
+}
+
+.rank-card {
+  height: 100%;
+}
+
+.rank-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rank-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.block-name {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.block-price {
+  font-size: 12px;
+
+}
+
+.up-percent {
+  color: #f56c6c;
+  font-weight: 500;
+}
+
+.down-percent {
+  color: #67c23a;
+  font-weight: 500;
+}
+
+:deep(.el-table th) {
+  background-color: #f5f7fa;
+
+  font-weight: 500;
+  font-size: 13px;
+}
+
+:deep(.el-table__body-wrapper::-webkit-scrollbar) {
+  width: 8px;
+}
+
+:deep(.el-table__row) {
+  background-color: transparent !important;
+}
+
+:deep(.el-table__row:nth-child(odd)) {
+  background-color: #fdf5f5 !important;
+}
+
+.continuous-up {
+  color: #f56c6c !important;
+  font-weight: bold;
+}
+
+.block-name {
+  color: #333;
+}
