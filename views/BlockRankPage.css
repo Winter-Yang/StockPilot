@@ -30,8 +30,10 @@
 }
 
 .up-percent {
-  color: #f56c6c;
+
   font-weight: 500;
+  color: #dd0e0e;
+
 }
 
 .down-percent {
@@ -40,7 +42,6 @@
 }
 
 :deep(.el-table th) {
-  background-color: #f5f7fa;
 
   font-weight: 500;
   font-size: 13px;
@@ -54,12 +55,8 @@
   background-color: transparent !important;
 }
 
-:deep(.el-table__row:nth-child(odd)) {
-  background-color: #fdf5f5 !important;
-}
-
 .continuous-up {
-  color: #f56c6c !important;
+  color: red !important;
   font-weight: bold;
 }
 
