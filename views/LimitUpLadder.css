@@ -114,3 +114,40 @@
   --el-table-border-color: #ebeef5;
   --el-table-header-bg-color: #f5f7fa;
 }
+
+.stock-popover {
+  padding: 16px;
+}
+
+.popover-content {
+  width: 100%;
+  height: 100%;
+}
+
+.popover-content h3 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  color: #303133;
+}
+
+.stock-detail {
+  font-size: 14px;
+  color: #606266;
+}
+
+.stock-detail p {
+  margin: 8px 0;
+  line-height: 1.4;
+}
+
+.stock-content {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+:deep(.el-popover.stock-popover) {
+  min-width: 800px;
+  padding: 16px;
+}
