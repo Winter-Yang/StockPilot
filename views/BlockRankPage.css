@@ -19,47 +19,63 @@
   font-weight: 500;
 }
 
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #606266;
+  background-color: #f0f2f5;
+}
+
+.rank-badge.rank-1 {
+  color: #fff;
+  background-color: #f56c6c;
+}
+
+.rank-badge.rank-2 {
+  color: #fff;
+  background-color: #e6a23c;
+}
+
+.rank-badge.rank-3 {
+  color: #fff;
+  background-color: #f0a500;
+}
+
 .block-name {
   font-size: 14px;
   margin-bottom: 4px;
+  color: #303133;
 }
 
-.block-price {
-  font-size: 12px;
-
+.block-change {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f56c6c;
 }
 
-.up-percent {
-
-  font-weight: 500;
-  color: #dd0e0e;
-
-}
-
-.down-percent {
-  color: #67c23a;
-  font-weight: 500;
+.continuous-up {
+  font-weight: 700;
 }
 
 :deep(.el-table th) {
-
   font-weight: 500;
   font-size: 13px;
-}
-
-:deep(.el-table__body-wrapper::-webkit-scrollbar) {
-  width: 8px;
 }
 
 :deep(.el-table__row) {
   background-color: transparent !important;
 }
 
-.continuous-up {
-  color: red !important;
-  font-weight: bold;
+:deep(.el-table__row:nth-child(even)) {
+  background-color: #fafbfc !important;
 }
 
-.block-name {
-  color: #333;
+:deep(.el-table td) {
+  padding: 10px 0;
 }
