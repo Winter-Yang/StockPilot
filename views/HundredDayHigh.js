@@ -13,7 +13,7 @@ const initTrendChart = async () => {
           trigger: 'axis'
         },
         legend: {
-          data: ['百日新高', '六十日新高', '二十日新高']
+          data: ['百日新高', '60日新高', '1年新高']
         },
         grid: {
           left: '6%',
@@ -34,12 +34,12 @@ const initTrendChart = async () => {
             name: '百日新高',
             type: 'line',
             smooth: true,
-            data: marketHistory.value.map((item) => item.high120),
+            data: marketHistory.value.map((item) => item.high100),
             lineStyle: { color: '#f56c6c' },
             itemStyle: { color: '#f56c6c' }
           },
           {
-            name: '六十日新高',
+            name: '60日新高',
             type: 'line',
             smooth: true,
             data: marketHistory.value.map((item) => item.high60),
@@ -47,10 +47,10 @@ const initTrendChart = async () => {
             itemStyle: { color: '#e6a23c' }
           },
           {
-            name: '二十日新高',
+            name: '1年新高',
             type: 'line',
             smooth: true,
-            data: marketHistory.value.map((item) => item.high20),
+            data: marketHistory.value.map((item) => item.high250),
             lineStyle: { color: '#409eff' },
             itemStyle: { color: '#409eff' }
           }
