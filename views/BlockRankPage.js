@@ -3,6 +3,15 @@ const formatDate = (dateStr) => {
       return `${date.getMonth() + 1}-${date.getDate()}`
     }
 
+const getBlockClass = (blockName) => {
+      const stats = blockStats.value[blockName] || { top3: 0, top5: 0 }
+      if (stats.top3 >= 3) return 'block-persistent-top3'
+      if (stats.top5 >= 5) return 'block-persistent-top5'
+      if (stats.top3 > 0) return 'block-transient-top3'
+      if (stats.top5 > 0) return 'block-transient-top5'
+      return ''
+    }
+
 const getRankClass = (index) => {
       if (index === 0) return 'rank-1'
       if (index === 1) return 'rank-2'

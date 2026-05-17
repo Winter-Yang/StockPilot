@@ -6,6 +6,7 @@
   display: flex;
   font-size: 13px;
   font-weight: 500;
+  color: var(--text-primary);
 }
 
 .plate-group {
@@ -15,11 +16,29 @@
 .plate-title {
   font-size: 14px;
   font-weight: 500;
+  color: var(--text-primary);
 }
 
 .theme-number {
   color: #f56c6c;
   font-weight: 500;
+}
+
+.stock-name {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.stock-name.board-chinext {
+  color: #ffb86b;
+}
+
+.stock-name.board-star {
+  color: #65d9ff;
+}
+
+.stock-name.board-bj {
+  color: #9ee27d;
 }
 
 .red-text {
@@ -28,14 +47,27 @@
 
 :deep(.el-card__header) {
   padding: 12px 16px;
-  background: #f5f7fa;
+  background: var(--table-header-bg);
+  color: var(--text-primary);
 }
 
 :deep(.el-table) {
-  --el-table-header-bg-color: #f5f7fa;
+  --el-table-header-bg-color: var(--table-header-bg);
   font-size: 13px;
 }
 
 :deep(.el-table--small) {
   font-size: 12px;
+}
+
+:deep(.el-card__body) {
+  background: transparent;
+}
+
+:deep(.el-table th.el-table__cell) {
+  color: var(--text-primary);
+}
+
+:deep(.el-table td.el-table__cell) {
+  color: var(--text-secondary);
 }

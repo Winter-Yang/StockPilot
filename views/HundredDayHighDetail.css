@@ -1,0 +1,129 @@
+.hundred-day-detail {
+  padding: 6px;
+}
+
+.page-loading,
+.empty-text {
+  padding: 48px 0;
+  text-align: center;
+  color: var(--text-tertiary);
+}
+
+.detail-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page-toolbar {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.back-btn {
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--button-plain-bg);
+  color: var(--button-plain-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease, color 0.18s ease;
+}
+
+.back-btn:hover {
+  transform: translateY(-1px);
+  background: var(--interactive-hover);
+}
+
+.hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.hero-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.hero-subtitle {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.stock-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stock-detail-header {
+  margin-bottom: 10px;
+}
+
+.stock-title,
+.stock-meta,
+.concept-tags {
+  display: flex;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+
+.stock-title {
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.stock-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stock-code,
+.stock-meta {
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.stock-price {
+  color: var(--text-secondary);
+}
+
+.change-text {
+  color: #f56c6c;
+  font-weight: 600;
+}
+
+.concept-tag {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--table-header-bg);
+}
+
+@media (max-width: 900px) {
+  .hero-header {
+    flex-direction: column;
+  }
+
+  .hero-meta {
+    justify-content: flex-start;
+  }
+}

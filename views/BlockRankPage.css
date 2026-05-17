@@ -13,10 +13,55 @@
   align-items: center;
 }
 
+.rank-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
 .rank-header h3 {
   margin: 0;
   font-size: 18px;
   font-weight: 500;
+}
+
+.rank-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(110, 126, 156, 0.14);
+}
+
+.legend-top3-persistent {
+  color: #ffd8d4;
+  background: rgba(255, 82, 82, 0.24);
+}
+
+.legend-top5-persistent {
+  color: #ffe6b8;
+  background: rgba(255, 160, 32, 0.24);
+}
+
+.legend-top3-transient {
+  color: #d5f1ff;
+  background: rgba(0, 188, 212, 0.22);
+}
+
+.legend-top5-transient {
+  color: #d7ddff;
+  background: rgba(92, 107, 192, 0.22);
 }
 
 .rank-badge {
@@ -28,39 +73,58 @@
   border-radius: 4px;
   font-size: 13px;
   font-weight: 600;
-  color: #606266;
-  background-color: #f0f2f5;
+  color: var(--text-secondary);
+  background-color: var(--table-header-bg);
 }
 
 .rank-badge.rank-1 {
-  color: #fff;
-  background-color: #f56c6c;
+  color: #ffe0df;
+  background-color: rgba(245, 108, 108, 0.22);
 }
 
 .rank-badge.rank-2 {
-  color: #fff;
-  background-color: #e6a23c;
+  color: #ffe5bf;
+  background-color: rgba(230, 162, 60, 0.2);
 }
 
 .rank-badge.rank-3 {
-  color: #fff;
-  background-color: #f0a500;
+  color: #ffecc4;
+  background-color: rgba(240, 165, 0, 0.18);
+}
+
+.empty-cell {
+  color: var(--text-tertiary);
 }
 
 .block-name {
   font-size: 14px;
   margin-bottom: 4px;
-  color: #303133;
+  color: var(--text-secondary);
 }
 
 .block-change {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
-  color: #f56c6c;
+  color: var(--text-tertiary);
 }
 
-.continuous-up {
+.block-persistent-top3 {
+  color: #ff8e84;
   font-weight: 700;
+}
+
+.block-persistent-top5 {
+  color: #ffbf66;
+  font-weight: 700;
+}
+
+.block-transient-top3 {
+  color: #59d8f7;
+  font-weight: 600;
+}
+
+.block-transient-top5 {
+  color: #93a4ff;
 }
 
 :deep(.el-table th) {
@@ -73,7 +137,7 @@
 }
 
 :deep(.el-table__row:nth-child(even)) {
-  background-color: #fafbfc !important;
+  background-color: var(--panel-bg-soft) !important;
 }
 
 :deep(.el-table td) {
