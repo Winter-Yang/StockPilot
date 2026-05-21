@@ -118,6 +118,11 @@
   background: var(--table-header-bg);
 }
 
+.concept-tag.primary {
+  color: #f56c6c;
+  background: rgba(245, 108, 108, 0.12);
+}
+
 @media (max-width: 900px) {
   .hero-header {
     flex-direction: column;
