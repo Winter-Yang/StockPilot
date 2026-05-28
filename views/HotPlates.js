@@ -1,20 +1,19 @@
-const formatChange = (change) => {
-      return `${(change * 100).toFixed(2)}%`
+const formatScore = (value) => Number(value || 0).toFixed(1)
+
+const formatPrice = (value) => Number(value || 0).toFixed(2)
+
+const formatPercent = (value) => `${Number(value || 0).toFixed(2)}%`
+
+const formatRankChange = (value) => {
+      const numeric = Number(value || 0)
+      if (numeric > 0) return `+${numeric}`
+      if (numeric < 0) return `${numeric}`
+      return '0'
     }
 
-const formatVolume = (volume) => {
-      return (volume / 100000000).toFixed(2)
-    }
-
-const formatTime = (timestamp) => {
-      if (!timestamp) return '--'
-      const date = new Date(timestamp)
-      return `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}:${date.getSeconds().toString().padStart(2, '0')}`
-    }
-
-const getBoardClass = (symbol) => {
-      if (symbol?.startsWith('300') || symbol?.startsWith('301')) return 'board-chinext'
-      if (symbol?.startsWith('688') || symbol?.startsWith('689')) return 'board-star'
-      if (symbol?.startsWith('8') || symbol?.startsWith('4') || symbol?.startsWith('92')) return 'board-bj'
-      return ''
+const rankChangeClass = (value) => {
+      const numeric = Number(value || 0)
+      if (numeric > 0) return 'rank-up'
+      if (numeric < 0) return 'rank-down'
+      return 'rank-flat'
     }
