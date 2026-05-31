@@ -37,8 +37,15 @@
 
 .trend-card,
 .plate-trend-card,
-.plate-card {
+.plate-card,
+.source-card {
   margin-bottom: 12px;
+}
+
+.source-line,
+.empty-block {
+  color: var(--text-secondary);
+  line-height: 1.7;
 }
 
 .trend-chart {

@@ -7,6 +7,13 @@ const formatSignedPercent = (value) => {
 
 const formatPrice = (value) => Number(value || 0).toFixed(2)
 
+const rankClass = (index) => {
+      if (index === 0) return 'rank-top-1'
+      if (index === 1) return 'rank-top-2'
+      if (index === 2) return 'rank-top-3'
+      return 'rank-normal'
+    }
+
 const initTrendChart = async () => {
       await nextTick()
       if (!trendChartRef.value) return
