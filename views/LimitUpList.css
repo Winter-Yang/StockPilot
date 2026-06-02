@@ -1,5 +1,103 @@
 .limit-up-list {
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.concept-rank-panel {
+  flex-shrink: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--panel-bg-soft);
+  border: 1px solid var(--panel-border);
+  min-width: 0;
+}
+
+.rank-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.rank-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.rank-subtitle {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.rank-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 78px;
+  overflow-y: auto;
+}
+
+.rank-chip,
+.rank-reset {
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--button-plain-bg);
+  color: var(--button-plain-text);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rank-chip {
+  padding: 0 8px 0 10px;
+}
+
+.rank-reset {
+  padding: 0 10px;
+  flex-shrink: 0;
+}
+
+.rank-chip.active,
+.rank-reset.active {
+  color: var(--text-on-accent);
+  border-color: var(--accent-primary);
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+}
+
+.rank-name {
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rank-count {
+  min-width: 20px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(245, 108, 108, 0.14);
+  color: #f56c6c;
+  font-weight: 700;
+}
+
+.rank-chip.active .rank-count,
+.rank-reset.active .rank-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--text-on-accent);
 }
 
 .stock-name {
@@ -90,4 +188,15 @@
 
 :deep(.el-table__body-wrapper::-webkit-scrollbar-track) {
   background-color: transparent;
+}
+
+@media (max-width: 768px) {
+  .rank-header {
+    flex-direction: column;
+  }
+
+  .rank-reset {
+    width: 100%;
+    justify-content: center;
+  }
 }
