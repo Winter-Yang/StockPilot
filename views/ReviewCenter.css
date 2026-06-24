@@ -38,11 +38,484 @@
 }
 
 .insight-card,
+.market-overview-card,
+.decision-overview-card,
 .trend-card,
+.market-flow-card,
 .mainline-card,
-.ladder-card,
-.capital-card {
+.ladder-card {
   margin-bottom: 12px;
+}
+
+.market-overview-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.85fr) minmax(360px, 1.25fr) minmax(360px, 1.35fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.emotion-panel {
+  min-height: 220px;
+  padding: 16px;
+  border-radius: var(--radius-panel);
+  background: var(--panel-bg-soft);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.emotion-score {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 10px;
+  color: var(--text-primary);
+}
+
+.emotion-score span {
+  font-size: 46px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.emotion-score small {
+  color: var(--text-tertiary);
+  font-size: 14px;
+}
+
+.emotion-summary {
+  margin-top: 14px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.emotion-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.emotion-meta span {
+  padding: 6px 9px;
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  background: rgba(148, 163, 184, 0.12);
+  font-size: 12px;
+}
+
+.market-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.market-stat {
+  min-height: 104px;
+  padding: 14px;
+  border-radius: var(--radius-panel);
+  background: var(--panel-bg-soft);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.market-stat-label {
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.market-stat-value {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-top: 12px;
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 750;
+  line-height: 1.15;
+}
+
+.market-stat-value em {
+  color: var(--text-tertiary);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.market-stat-value.compact-value {
+  font-size: 22px;
+}
+
+.market-stat-sub {
+  margin-top: 8px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.rise {
+  color: #f87171;
+}
+
+.fall {
+  color: #34d399;
+}
+
+.distribution-panel {
+  min-height: 220px;
+  padding: 14px;
+  border-radius: var(--radius-panel);
+  background: var(--panel-bg-soft);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.distribution-head {
+  margin-bottom: 4px;
+}
+
+.distribution-chart {
+  width: 100%;
+  height: 165px;
+}
+
+.decision-overview-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1.1fr 1fr 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.decision-stage {
+  min-height: 180px;
+  padding: 16px;
+  border-radius: var(--radius-panel);
+  background: var(--panel-bg-soft);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.decision-label {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.decision-title {
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: 750;
+}
+
+.decision-summary {
+  min-height: 58px;
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.decision-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.health-panel,
+.top-mainline-panel,
+.watch-panel {
+  min-height: 180px;
+  padding: 16px;
+  border-radius: var(--radius-panel);
+  background: var(--panel-bg-soft);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.panel-title {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.panel-subtitle {
+  margin-top: 5px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.health-list,
+.top-mainline-list,
+.watch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.health-line,
+.top-mainline-item,
+.watch-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 10px;
+  border-radius: var(--radius-control);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.health-line span,
+.top-mainline-title,
+.watch-name {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.health-line strong,
+.watch-item strong {
+  color: var(--text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.health-line em {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.top-mainline-meta,
+.watch-meta {
+  margin-top: 4px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.top-mainline-score {
+  color: var(--accent-primary);
+  font-size: 22px;
+  font-weight: 750;
+}
+
+.watch-item {
+  cursor: pointer;
+}
+
+.compact-empty {
+  padding: 34px 0;
+}
+
+.workflow-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.workflow-step {
+  min-height: 118px;
+  padding: 12px;
+  border-radius: var(--radius-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--panel-bg-soft);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.workflow-step:hover {
+  transform: translateY(-2px);
+  border-color: rgba(60, 169, 255, 0.28);
+  background: rgba(60, 169, 255, 0.08);
+}
+
+.workflow-index {
+  width: 36px;
+  height: 30px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  background: rgba(148, 163, 184, 0.12);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.workflow-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.workflow-title {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.workflow-desc {
+  margin-top: 8px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.workflow-action {
+  color: var(--accent-primary);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.workflow-hot .workflow-index {
+  background: rgba(244, 63, 94, 0.14);
+  color: #fb7185;
+}
+
+.workflow-warm .workflow-index {
+  background: rgba(245, 158, 11, 0.14);
+  color: #f59e0b;
+}
+
+.workflow-neutral .workflow-index {
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+}
+
+.workflow-watch .workflow-index {
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--text-secondary);
+}
+
+.health-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.health-title {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.health-subtitle {
+  margin-top: 6px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.health-overall {
+  padding: 5px 9px;
+  border-radius: var(--radius-control);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.health-overall-ok {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.health-overall-warn {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.health-overall-error {
+  color: #fb7185;
+  background: rgba(244, 63, 94, 0.14);
+}
+
+.health-overall-loading {
+  color: var(--text-secondary);
+  background: rgba(148, 163, 184, 0.14);
+}
+
+.health-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.health-item {
+  min-height: 116px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.028);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.health-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.health-item-top span {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.health-item-top strong {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.health-ok .health-item-top strong {
+  color: #34d399;
+}
+
+.health-warn .health-item-top strong {
+  color: #f59e0b;
+}
+
+.health-error .health-item-top strong {
+  color: #fb7185;
+}
+
+.health-date,
+.health-generated,
+.health-extra {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.health-extra {
+  margin-top: 6px;
+  color: var(--text-secondary);
+}
+
+.health-warnings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.health-warnings.compact {
+  margin-top: 10px;
+}
+
+.health-warnings span {
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+  font-size: 12px;
 }
 
 .insight-head,
@@ -121,6 +594,123 @@
 .trend-chart {
   width: 100%;
   height: 320px;
+}
+
+.market-flow-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.75fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.market-flow-chart {
+  width: 100%;
+  min-height: 340px;
+}
+
+.market-flow-empty {
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px dashed rgba(148, 163, 184, 0.2);
+}
+
+.market-stage-panel {
+  min-height: 300px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.stage-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.stage-label {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.stage-title {
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.stage-score {
+  min-width: 88px;
+  text-align: right;
+  color: var(--text-primary);
+}
+
+.stage-score span {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stage-score small {
+  color: var(--text-tertiary);
+  margin-left: 2px;
+}
+
+.stage-summary,
+.stage-suggestion {
+  margin-top: 14px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  font-size: 13px;
+}
+
+.stage-suggestion {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.stage-evidence {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.stage-evidence-item {
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: var(--text-secondary);
+  background: rgba(15, 23, 42, 0.24);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.stage-hot {
+  box-shadow: inset 3px 0 0 #fb7185;
+}
+
+.stage-warm {
+  box-shadow: inset 3px 0 0 #f59e0b;
+}
+
+.stage-neutral {
+  box-shadow: inset 3px 0 0 #38bdf8;
+}
+
+.stage-watch {
+  box-shadow: inset 3px 0 0 #a78bfa;
+}
+
+.stage-risk {
+  box-shadow: inset 3px 0 0 #94a3b8;
 }
 
 .mainline-list {
@@ -404,11 +994,35 @@
 }
 
 @media (max-width: 1280px) {
+  .market-overview-layout {
+    grid-template-columns: 1fr;
+  }
+
   .summary-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .decision-overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workflow-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workflow-step {
+    min-height: auto;
+  }
+
+  .health-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .market-flow-layout {
     grid-template-columns: 1fr;
   }
 
@@ -436,6 +1050,9 @@
     text-align: left;
   }
 
+  .decision-overview-grid,
+  .market-stat-grid,
+  .workflow-strip,
   .insight-grid,
   .summary-grid,
   .mainline-metrics {
@@ -448,6 +1065,14 @@
 
   .mainline-head {
     flex-direction: column;
+  }
+
+  .health-head {
+    flex-direction: column;
+  }
+
+  .health-grid {
+    grid-template-columns: 1fr;
   }
 
   .score-block,
