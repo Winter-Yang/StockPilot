@@ -50,7 +50,7 @@ const initTrendChart = async () => {
         },
         xAxis: {
           type: 'category',
-          data: marketHistory.value.map((item) => item.date?.slice(5) || '')
+          data: effectiveMarketHistory.value.map((item) => item.date?.slice(5) || '')
         },
         yAxis: {
           type: 'value',
@@ -61,7 +61,7 @@ const initTrendChart = async () => {
             name: '百日新高',
             type: 'line',
             smooth: true,
-            data: marketHistory.value.map((item) => item.high100 || 0),
+            data: effectiveMarketHistory.value.map((item) => item.high100 || 0),
             lineStyle: { color: '#f56c6c' },
             itemStyle: { color: '#f56c6c' }
           },
@@ -69,7 +69,7 @@ const initTrendChart = async () => {
             name: '60日新高',
             type: 'line',
             smooth: true,
-            data: marketHistory.value.map((item) => item.high60 || 0),
+            data: effectiveMarketHistory.value.map((item) => item.high60 || 0),
             lineStyle: { color: '#e6a23c' },
             itemStyle: { color: '#e6a23c' }
           },
@@ -77,7 +77,7 @@ const initTrendChart = async () => {
             name: '年内新高',
             type: 'line',
             smooth: true,
-            data: marketHistory.value.map((item) => item.high250 || 0),
+            data: effectiveMarketHistory.value.map((item) => item.high250 || 0),
             lineStyle: { color: '#409eff' },
             itemStyle: { color: '#409eff' }
           }
@@ -91,7 +91,7 @@ const initMarketFlowChart = async () => {
       if (!marketFlowChart) {
         marketFlowChart = echarts.init(marketFlowChartRef.value)
       }
-      const dates = marketIndexFlow.value.map((item) => item.date?.slice(5) || '')
+      const dates = effectiveMarketIndexFlow.value.map((item) => item.date?.slice(5) || '')
       marketFlowChart.setOption({
         tooltip: {
           trigger: 'axis'
@@ -126,7 +126,7 @@ const initMarketFlowChart = async () => {
             name: '上证涨幅',
             type: 'line',
             smooth: true,
-            data: marketIndexFlow.value.map((item) => item.shPctChg || 0),
+            data: effectiveMarketIndexFlow.value.map((item) => item.shPctChg || 0),
             lineStyle: { color: '#f97316' },
             itemStyle: { color: '#f97316' }
           },
@@ -134,7 +134,7 @@ const initMarketFlowChart = async () => {
             name: '创业板涨幅',
             type: 'line',
             smooth: true,
-            data: marketIndexFlow.value.map((item) => item.cybPctChg || 0),
+            data: effectiveMarketIndexFlow.value.map((item) => item.cybPctChg || 0),
             lineStyle: { color: '#38bdf8' },
             itemStyle: { color: '#38bdf8' }
           },
@@ -142,7 +142,7 @@ const initMarketFlowChart = async () => {
             name: 'A50涨幅',
             type: 'line',
             smooth: true,
-            data: marketIndexFlow.value.map((item) => item.a50PctChg || 0),
+            data: effectiveMarketIndexFlow.value.map((item) => item.a50PctChg || 0),
             lineStyle: { color: '#a78bfa' },
             itemStyle: { color: '#a78bfa' }
           },
@@ -150,14 +150,14 @@ const initMarketFlowChart = async () => {
             name: '北向净流入',
             type: 'bar',
             yAxisIndex: 1,
-            data: marketIndexFlow.value.map((item) => item.northNetInflow || 0),
+            data: effectiveMarketIndexFlow.value.map((item) => item.northNetInflow || 0),
             itemStyle: { color: 'rgba(34, 197, 94, 0.58)' }
           },
           {
             name: '主力净流入',
             type: 'bar',
             yAxisIndex: 1,
-            data: marketIndexFlow.value.map((item) => item.mainNetInflow || 0),
+            data: effectiveMarketIndexFlow.value.map((item) => item.mainNetInflow || 0),
             itemStyle: { color: 'rgba(244, 63, 94, 0.52)' }
           }
         ]
@@ -182,7 +182,7 @@ const initDistributionChart = async () => {
         },
         xAxis: {
           type: 'category',
-          data: changeDistribution.value.map((item) => item.bucketLabel || item.bucketKey)
+          data: effectiveChangeDistribution.value.map((item) => item.bucketLabel || item.bucketKey)
         },
         yAxis: {
           type: 'value',
@@ -193,7 +193,7 @@ const initDistributionChart = async () => {
             name: '股票数',
             type: 'bar',
             barMaxWidth: 24,
-            data: changeDistribution.value.map((item) => ({
+            data: effectiveChangeDistribution.value.map((item) => ({
               value: item.stockCount || 0,
               itemStyle: {
                 color: item.bucketKey === 'flat'

@@ -38,6 +38,7 @@
 }
 
 .insight-card,
+.analysis-chain-card,
 .market-overview-card,
 .decision-overview-card,
 .trend-card,
@@ -316,6 +317,87 @@
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 12px;
+}
+
+.analysis-chain-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.analysis-chain-item {
+  min-height: 126px;
+  padding: 14px;
+  border-radius: var(--radius-panel);
+  display: flex;
+  gap: 12px;
+  background: var(--panel-bg-soft);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.analysis-chain-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(60, 169, 255, 0.28);
+  background: rgba(60, 169, 255, 0.08);
+}
+
+.analysis-step {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--text-primary);
+}
+
+.analysis-body {
+  min-width: 0;
+}
+
+.analysis-title {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.analysis-desc {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.analysis-meta {
+  margin-top: 8px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.analysis-hot .analysis-step {
+  background: rgba(244, 63, 94, 0.14);
+  color: #fb7185;
+}
+
+.analysis-warm .analysis-step {
+  background: rgba(245, 158, 11, 0.14);
+  color: #f59e0b;
+}
+
+.analysis-neutral .analysis-step {
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+}
+
+.analysis-watch .analysis-step {
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--text-secondary);
 }
 
 .workflow-step {
@@ -619,6 +701,11 @@
   border: 1px dashed rgba(148, 163, 184, 0.2);
 }
 
+.market-flow-empty.compact-panel-empty {
+  min-height: 165px;
+  font-size: 12px;
+}
+
 .market-stage-panel {
   min-height: 300px;
   padding: 16px;
@@ -894,6 +981,55 @@
   color: var(--text-secondary);
   font-size: 13px;
   line-height: 1.6;
+}
+
+.role-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.role-card {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.role-card-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-tertiary);
+}
+
+.role-card-name {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.role-card-meta {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.role-leader {
+  border-color: rgba(244, 63, 94, 0.28);
+  background: rgba(244, 63, 94, 0.08);
+}
+
+.role-pivot {
+  border-color: rgba(245, 158, 11, 0.24);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.role-follower {
+  border-color: rgba(59, 130, 246, 0.22);
+  background: rgba(59, 130, 246, 0.07);
 }
 
 .core-stocks,
