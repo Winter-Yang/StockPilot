@@ -46,7 +46,8 @@ const byPivot = (a, b) =>
   a.code.localeCompare(b.code)
 
 export const buildMainlineRoleBuckets = (stocks = []) => {
-  const normalized = stocks
+  const normalized = (Array.isArray(stocks) ? stocks : [])
+    .filter((stock) => stock && typeof stock === 'object')
     .map(normalizeStock)
     .filter((item) => item.code && item.name !== '--')
     .sort(byStrength)

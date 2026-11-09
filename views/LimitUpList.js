@@ -1,10 +1,11 @@
 const groupStyle = (idx) => {
       const color = colorOf(idx);
       return {
-        background: `linear-gradient(180deg, ${hexToRgba(color, 0.12)}, ${hexToRgba(
+        background: `linear-gradient(180deg, ${hexToRgba(color, 0.07)}, ${hexToRgba(
           color,
-          0.04
+          0.02
         )})`,
+        border: `1px solid ${hexToRgba(color, 0.14)}`,
       };
     };
 
@@ -12,14 +13,14 @@ const headerStyle = (idx) => {
       const color = colorOf(idx);
       return {
         color,
-        background: `linear-gradient(90deg, ${hexToRgba(color, 0.2)}, transparent)`,
+        background: `linear-gradient(90deg, ${hexToRgba(color, 0.12)}, transparent)`,
       };
     };
 
 const chipStyle = (idx, stock) => {
       const color = colorOf(idx);
       const pct = Number(stock.change_percent || 0) * 100;
-      const alpha = pct > 15 ? 0.26 : 0.16;
+      const alpha = pct > 15 ? 0.17 : 0.1;
       return {
         background: `linear-gradient(180deg, ${hexToRgba(color, alpha)}, ${hexToRgba(
           color,
