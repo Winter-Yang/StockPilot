@@ -52,7 +52,7 @@
 .stock-cell small{display:block;font-size:11px;color:var(--text-tertiary)}
 .up{color:#e5544b}
 .down{color:#22a06b}
-.role-tag{font-size:12px;font-weight:700;color:#f0b35a}
+.role-tag{display:inline-block;font-size:12px;font-weight:700;color:#f0b35a;margin:1px 4px 1px 0}.role-cell{min-width:118px}.leader-summary{font-size:12px;color:var(--text-tertiary);line-height:1.7;margin:-2px 0 6px;white-space:normal}
 .trend-tag{font-size:12px;border-radius:10px;padding:1px 8px;background:rgba(148,163,184,.14);color:var(--text-secondary);white-space:nowrap}
 .trend-strong{background:rgba(245,108,108,.18);color:#f56c6c}
 .trend-up{background:rgba(230,162,60,.18);color:#e6a23c}
