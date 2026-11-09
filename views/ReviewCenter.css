@@ -1336,3 +1336,11 @@
 @media(max-width:800px){.tomorrow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:768px){.mainline-row{grid-template-columns:32px minmax(0,1fr)}.mainline-head{flex-direction:row}.mainline-actions{grid-column:2;flex-direction:row;margin:0}.mainline-metrics{gap:6px 14px}}
 @media(max-width:480px){.tomorrow-grid{grid-template-columns:1fr}.stock-title>b{font-size:16px}}
+
+.review-center { font-size: 14px; }
+.review-center .page-title { font-size: 24px; }
+.review-center .page-subtitle { font-size: 13px; }
+.review-center .panel-title { font-size: 16px; }
+.review-center .header-tip { font-size: 12px; }
+.review-center .pulse-numbers span { font-size: 12px; }
+.review-center .pulse-numbers strong { font-size: 20px; }
