@@ -29,6 +29,11 @@ const rankClass = (index) => {
       return 'rank-normal'
     }
 
+const formatAuctionAmount = (value) => {
+      const numeric = Number(value)
+      return Number.isFinite(numeric) ? numeric.toFixed(1) + ' 亿' : '--'
+    }
+
 const chartTheme = () => {
       const color = getComputedStyle(document.documentElement).getPropertyValue('--text-secondary').trim()
       return { textStyle: { color }, legend: { textStyle: { color } }, categoryAxis: { axisLabel: { color }, axisLine: { lineStyle: { color: 'rgba(148,163,184,.3)' } } }, valueAxis: { axisLabel: { color }, nameTextStyle: { color }, splitLine: { lineStyle: { color: 'rgba(148,163,184,.12)' } } } }
@@ -40,52 +45,50 @@ const initTrendChart = async () => {
       if (!trendChart) {
         trendChart = echarts.init(trendChartRef.value, chartTheme())
       }
+      const history = effectiveMarketHistory.value
+      const palette = ['#f56c6c', '#e6a23c', '#409eff', '#67c23a', '#9c27b0', '#00bcd4', '#ff9800', '#607d8b']
+      const colorMap = new Map()
+      let colorIndex = 0
+      const colorOf = (plate) => {
+        if (!plate) return 'rgba(148,163,184,.4)'
+        if (!colorMap.has(plate)) {
+          colorMap.set(plate, palette[colorIndex++ % palette.length])
+        }
+        return colorMap.get(plate)
+      }
       trendChart.setOption({
         tooltip: {
-          trigger: 'axis'
+          trigger: 'axis',
+          formatter: (params) => {
+            const index = params?.[0]?.dataIndex ?? 0
+            const item = history[index] || {}
+            const amount = (Number(item.amount || 0) / 100000).toFixed(0)
+            return (item.date || '') + '<br/>百日新高：' + (item.high100 || 0) + ' 只<br/>新高榜首：' + (item.leaderPlate || '—') + '<br/>成交额：' + amount + ' 亿'
+          }
         },
-        legend: {
-          data: ['百日新高', '60日新高', '年内新高']
-        },
-        grid: {
-          containLabel: true,
-          left: '5%',
-          right: '4%',
-          top: 36,
-          bottom: 24
-        },
-        xAxis: {
-          type: 'category',
-          data: effectiveMarketHistory.value.map((item) => item.date?.slice(5) || '')
-        },
-        yAxis: {
-          type: 'value',
-          scale: true
-        },
+        legend: { data: ['百日新高家数', '日成交额(亿)'] },
+        grid: { containLabel: true, left: '5%', right: '5%', top: 36, bottom: 24 },
+        xAxis: { type: 'category', data: history.map((item) => item.date?.slice(5) || '') },
+        yAxis: [
+          { type: 'value', name: '家数', scale: true },
+          { type: 'value', name: '亿元', splitLine: { show: false } }
+        ],
         series: [
           {
-            name: '百日新高',
-            type: 'line',
-            smooth: true,
-            data: effectiveMarketHistory.value.map((item) => item.high100 || 0),
-            lineStyle: { color: '#f56c6c' },
-            itemStyle: { color: '#f56c6c' }
+            name: '百日新高家数',
+            type: 'bar',
+            barMaxWidth: 12,
+            data: history.map((item) => ({ value: item.high100 || 0, itemStyle: { color: colorOf(item.leaderPlate), borderRadius: [2, 2, 0, 0] } }))
           },
           {
-            name: '60日新高',
+            name: '日成交额(亿)',
             type: 'line',
+            yAxisIndex: 1,
             smooth: true,
-            data: effectiveMarketHistory.value.map((item) => item.high60 || 0),
-            lineStyle: { color: '#e6a23c' },
+            symbol: 'none',
+            data: history.map((item) => (item.amount ? Math.round(Number(item.amount) / 100000) : null)),
+            lineStyle: { color: '#e6a23c', width: 1.5 },
             itemStyle: { color: '#e6a23c' }
-          },
-          {
-            name: '年内新高',
-            type: 'line',
-            smooth: true,
-            data: effectiveMarketHistory.value.map((item) => item.high250 || 0),
-            lineStyle: { color: '#409eff' },
-            itemStyle: { color: '#409eff' }
           }
         ]
       })
@@ -212,6 +215,48 @@ const initDistributionChart = async () => {
                     : 'rgba(123, 129, 139, 0.6)'
               }
             }))
+          }
+        ]
+      })
+    }
+
+const initAmountChart = async () => {
+      await nextTick()
+      if (!amountChartRef.value) return
+      if (!amountChart) {
+        amountChart = echarts.init(amountChartRef.value, chartTheme())
+      }
+      const history = amountHistory.value.slice(-120)
+      const ma20 = history.map((item, index) => {
+        const start = Math.max(0, index - 19)
+        const slice = history.slice(start, index + 1)
+        return Math.round(slice.reduce((sum, row) => sum + row.amount, 0) / slice.length)
+      })
+      amountChart.setOption({
+        tooltip: { trigger: 'axis' },
+        legend: { data: ['日成交额', '20日均值'] },
+        grid: { containLabel: true, left: '5%', right: '4%', top: 30, bottom: 22 },
+        xAxis: { type: 'category', data: history.map((item) => item.date?.slice(5) || '') },
+        yAxis: { type: 'value', name: '亿元', scale: true },
+        series: [
+          {
+            name: '日成交额',
+            type: 'line',
+            smooth: true,
+            symbol: 'none',
+            areaStyle: { opacity: 0.16 },
+            data: history.map((item) => Math.round(item.amount)),
+            lineStyle: { color: '#409eff' },
+            itemStyle: { color: '#409eff' }
+          },
+          {
+            name: '20日均值',
+            type: 'line',
+            smooth: true,
+            symbol: 'none',
+            data: ma20,
+            lineStyle: { color: '#e6a23c', type: 'dashed' },
+            itemStyle: { color: '#e6a23c' }
           }
         ]
       })

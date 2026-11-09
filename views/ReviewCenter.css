@@ -1344,3 +1344,22 @@
 .review-center .header-tip { font-size: 12px; }
 .review-center .pulse-numbers span { font-size: 12px; }
 .review-center .pulse-numbers strong { font-size: 20px; }
+
+.amount-water-card { margin-top: 12px; }
+.amount-water-meta { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary); margin: 4px 0 8px; }
+.amount-water-meta b { color: var(--text-primary); font-size: 18px; }
+.amount-water-chart { width: 100%; height: 260px; }
+.amount-up { color: #f56c6c; }
+.amount-down { color: #22a06b; }
+.amount-flat { color: var(--text-tertiary); }
+
+.auction-strip { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: var(--panel-bg-soft); font-size: 12px; color: var(--text-secondary); }
+.auction-title { color: var(--text-tertiary); }
+.auction-item { display: inline-flex; align-items: baseline; gap: 6px; }
+.auction-item b { color: var(--text-secondary); font-weight: 500; }
+.auction-item strong { color: var(--text-primary); font-size: 14px; }
+.auction-item em { font-style: normal; font-size: 12px; }
+.auction-up { color: #f56c6c; }
+.auction-down { color: #22a06b; }
+.auction-date { color: var(--text-tertiary); font-size: 11px; }
+.auction-empty { color: var(--text-tertiary); }
