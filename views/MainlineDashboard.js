@@ -1,10 +1,3 @@
-const levelLabel = (level) => {
-      if (level === '更高板') return '6板+'
-      if (level === '首板') return '首板'
-      if (typeof level === 'string' && level.includes('进')) return level.split('进')[1] + '板'
-      return level || '--'
-    }
-
 const rankClass = (index) => (index === 0 ? 'rank-1' : index === 1 ? 'rank-2' : index === 2 ? 'rank-3' : 'rank-normal')
 
 const trendClass = (label) => {
