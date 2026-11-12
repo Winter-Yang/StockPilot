@@ -261,3 +261,9 @@ const initAmountChart = async () => {
         ]
       })
     }
+
+const boardLabel = (value) => Number(value || 0) <= 1 ? '首板' : String(value) + '板'
+
+const formatPct = (value) => { const n = Number(value || 0); return (n >= 0 ? '+' : '') + n.toFixed(2) + '%' }
+
+const pctClass = (value) => Number(value || 0) >= 0 ? 'up' : 'down'
