@@ -1,7 +1,9 @@
-const pctClass = (v) => (Number(v) >= 0 ? 'up' : 'down')
+const pctClass = (v) => hasNumber(v) ? (Number(v) >= 0 ? 'up' : 'down') : ''
 
-const formatPct = (v) => { const n = Number(v || 0); return (n >= 0 ? '+' : '') + n.toFixed(2) + '%' }
+const formatPct = (v) => { if (!hasNumber(v)) return '—'; const n = Number(v); return (n >= 0 ? '+' : '') + n.toFixed(2) + '%' }
 
-const formatPrice = (v) => Number(v || 0).toFixed(2)
+const formatPrice = (v) => hasNumber(v) ? Number(v).toFixed(2) : '—'
 
-const boardClass = (value) => { const n = Number(value || 0); if (n >= 5) return 'b5'; if (n === 4) return 'b4'; if (n === 3) return 'b3'; if (n === 2) return 'b2'; return 'b1' }
+const formatTime = (v) => String(v || '').match(/\d{2}:\d{2}/)?.[0] || '—'
+
+const promoText = (promotion) => { const row = (promotion || {})['1->2']; return row && Number(row.base) > 0 ? row.promoted + '/' + row.base : '—' }
