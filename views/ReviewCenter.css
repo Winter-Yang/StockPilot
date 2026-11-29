@@ -1433,3 +1433,4 @@
 .auction-down { color: #22a06b; }
 .auction-date { color: var(--text-tertiary); font-size: 11px; }
 .auction-empty { color: var(--text-tertiary); }
+.pulse-scope { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; color: var(--text-tertiary); font-size: 11px; line-height: 1.5; }
