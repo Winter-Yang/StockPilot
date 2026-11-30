@@ -46,6 +46,7 @@
 .pick-block { margin-bottom: 12px; }
 .code { margin-left: 6px; color: var(--text-tertiary); }
 .risk-note { margin: 6px 0 0; color: var(--text-tertiary); font-size: 12px; line-height: 1.7; }
+.anchor-reasons { margin: 8px 0 0; padding-left: 18px; color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
 .empty-tip { padding: 8px; color: var(--text-tertiary); }
 .page-loading { padding: 30px; text-align: center; color: var(--text-secondary); }
 @media (max-width: 1100px) {
