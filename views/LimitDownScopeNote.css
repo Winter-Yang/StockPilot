@@ -1,0 +1,19 @@
+.limit-down-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 4px;
+  color: var(--text-tertiary, #8b93a7);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.limit-down-scope details {
+  flex: 1 1 100%;
+}
+.limit-down-scope summary {
+  cursor: pointer;
+  color: inherit;
+}
+.limit-down-scope p {
+  margin: 4px 0 0;
+}
