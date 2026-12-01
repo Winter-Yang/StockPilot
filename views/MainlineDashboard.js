@@ -41,7 +41,8 @@ const renderChart = () => {
             const idx = params?.[0]?.dataIndex
             const item = items[idx]
             if (!item) return ''
-            return item.plateName + '<br/>热度 ' + formatScore(item.score) + ' · 涨停 ' + (item.limitUpCount || 0) + ' · 最高 ' + (item.highestBoard || 0) + ' 板'
+            const rank = item.shortTermRank == null ? '' : '短线 ' + formatScore(item.shortTermRank) + ' · '
+            return item.plateName + '<br/>' + rank + '热度 ' + formatScore(item.score) + ' · 涨停 ' + (item.limitUpCount || 0) + ' · 最高 ' + (item.highestBoard || 0) + ' 板'
           }
         },
         grid: { containLabel: true, left: 8, right: 40, top: 12, bottom: 8 },
