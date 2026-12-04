@@ -45,13 +45,14 @@ const renderChart = () => {
             return item.plateName + '<br/>' + rank + '热度 ' + formatScore(item.score) + ' · 涨停 ' + (item.limitUpCount || 0) + ' · 最高 ' + (item.highestBoard || 0) + ' 板'
           }
         },
-        grid: { containLabel: true, left: 8, right: 40, top: 12, bottom: 8 },
+        grid: { containLabel: true, left: 4, right: 28, top: 4, bottom: 4 },
         xAxis: { type: 'value', max: 100, axisLabel: { color: 'rgba(148,163,184,.7)' }, splitLine: { lineStyle: { color: 'rgba(148,163,184,.12)' } } },
         yAxis: { type: 'category', data: items.map((item) => item.plateName === '其他' ? '未分类' : item.plateName), axisLabel: { color: 'rgba(226,232,240,.9)', fontSize: 13, width: 120, overflow: 'truncate' }, axisLine: { show: false } },
         series: [
           {
             type: 'bar',
-            barMaxWidth: 16,
+            barMaxWidth: 14,
+            barCategoryGap: '20%',
             data: items.map((item) => ({ value: Number(item.score) || 0, itemStyle: { color: colorOf(item), borderRadius: [0, 4, 4, 0] } })),
             label: { show: true, position: 'right', color: '#cbd5e1', fontSize: 12, formatter: (params) => params.value.toFixed(0) }
           }
