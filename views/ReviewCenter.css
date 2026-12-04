@@ -1336,23 +1336,9 @@
 @media(max-width:800px){.tomorrow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:768px){.mainline-row{grid-template-columns:32px minmax(0,1fr)}.mainline-head{flex-direction:row}.mainline-actions{grid-column:2;flex-direction:row;margin:0}.mainline-metrics{gap:6px 14px}}
 @media(max-width:480px){.tomorrow-grid{grid-template-columns:1fr}.stock-title>b{font-size:16px}}
-.post-close-home-card { margin-bottom: 8px; }
-.post-close-home-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
-.post-close-home-title { display: flex; align-items: baseline; gap: 8px; font-size: 13px; }
-.home-badge { color: var(--text-secondary); font-size: 13px; font-weight: 650; }
-.home-tone { color: var(--text-primary); font-weight: 650; }
-.home-emotion { color: var(--text-tertiary); font-size: 12px; font-variant-numeric: tabular-nums; }
-.home-more { color: var(--accent-primary); text-decoration: none; font-size: 12px; }
-.home-numbers, .market-numbers { display: flex; flex-wrap: wrap; gap: 3px 14px; align-items: baseline; font-size: 12px; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
-.home-numbers b, .market-numbers b { color: var(--text-primary); font-size: 16px; font-weight: 650; margin-left: 3px; }
+.market-numbers { display: flex; flex-wrap: wrap; gap: 3px 14px; align-items: baseline; font-size: 12px; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.market-numbers b { color: var(--text-primary); font-size: 16px; font-weight: 650; margin-left: 3px; }
 .market-numbers small { margin-left: 1px; font-size: 11px; }
-.home-meta-line, .home-advice { margin: 4px 0 0; font-size: 12px; line-height: 1.45; color: var(--text-secondary); }
-.home-picks { display: flex; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; margin-top: 4px; }
-.home-label { font-size: 11px; color: var(--text-tertiary); }
-.home-pick { font-size: 12px; color: var(--text-primary); }
-.home-summary-details { margin-top: 4px; color: var(--text-tertiary); font-size: 12px; }
-.home-summary-details summary { cursor: pointer; }
-.home-summary-details p { margin: 4px 0 0; line-height: 1.5; }
 .overview-dashboard { align-items: start; }
 .market-numbers { margin: 6px 0 4px; }
 .breadth-ribbon { margin: 6px 0 8px; }
