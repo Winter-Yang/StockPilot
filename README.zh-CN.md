@@ -32,3 +32,11 @@ npm run dev
 导入和笔记仅保存在当前页面内存。换数据集或刷新前请先导出要保留的笔记。应用不接入交易、统计分析或远程行情服务。依赖安装与镜像构建需要访问公共软件源。
 
 执行 `npm test` 运行测试，`npm run build` 生成静态文件，`npm run preview` 预览构建结果。可参考[辅助维护示例](docs/agents.md)和[安全说明](SECURITY.md)。仅导入有权使用的数据。
+
+## 项目沿革
+
+StockPilot 于 2026 年 12 月 14 日首次公开发布。[历史档案](https://github.com/Winter-Yang/StockPilot/commits/78227a59a3d6d299187da12aac5105287328e1a5/)收录了前身私有项目中经筛选的 36 条提交，覆盖 2025 年 3 月至 2026 年 12 月。历史时间反映早期开发进度，公开维护从 [v0.1.0](https://github.com/Winter-Yang/StockPilot/releases/tag/v0.1.0) 开始。
+
+可以查看[板块角色排序](https://github.com/Winter-Yang/StockPilot/commit/75c7dddb7567dbdaa259bb149c565dfcedd81cef)、[空数据回归测试](https://github.com/Winter-Yang/StockPilot/commit/cbeb3965bde59f74e417844da959aba81e9d2088)、[市场广度统计](https://github.com/Winter-Yang/StockPilot/commit/ae3b275192077886b32070f14559be438c13cabf)和[涨停梯队表格](https://github.com/Winter-Yang/StockPilot/commit/78227a59a3d6d299187da12aac5105287328e1a5)的演变。[历史快照](https://github.com/Winter-Yang/StockPilot/tree/78227a59a3d6d299187da12aac5105287328e1a5)只保留部分源码、图表函数和样式。运行完整应用请使用主分支。
+
+迁入的提交保留原始时间，提交摘要按保留下来的改动重新生成，私人身份使用别名。同一个人可能对应多个别名。私有项目的评审、Issue 和 PR 记录未迁入。

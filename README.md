@@ -47,3 +47,11 @@ npm run preview
 ```
 
 The production build is a static site in `dist/`. See [agent-assisted maintenance](docs/agents.md) for repeatable review tasks and [security](SECURITY.md) for reporting guidance. The MIT license covers the project code. You are responsible for the rights to any data you import.
+
+## Project history
+
+StockPilot first became public on December 14, 2026. Its [historical archive](https://github.com/Winter-Yang/StockPilot/commits/78227a59a3d6d299187da12aac5105287328e1a5/) contains 36 filtered commits from an earlier private project, spanning March 2025 to December 2026. The dates describe earlier development. Public maintenance starts with [v0.1.0](https://github.com/Winter-Yang/StockPilot/releases/tag/v0.1.0).
+
+Explore the [sector ranking model](https://github.com/Winter-Yang/StockPilot/commit/75c7dddb7567dbdaa259bb149c565dfcedd81cef), its [missing-data regression test](https://github.com/Winter-Yang/StockPilot/commit/cbeb3965bde59f74e417844da959aba81e9d2088), [breadth calculations](https://github.com/Winter-Yang/StockPilot/commit/ae3b275192077886b32070f14559be438c13cabf) and the [limit-up tables](https://github.com/Winter-Yang/StockPilot/commit/78227a59a3d6d299187da12aac5105287328e1a5). The [archived tree](https://github.com/Winter-Yang/StockPilot/tree/78227a59a3d6d299187da12aac5105287328e1a5) includes selected chart functions and styles. Use the main branch to run the application.
+
+Historical imports retain source timestamps. Their summaries describe the retained changes, with aliases for private identities. Aliases can represent different identities of the same person. Private reviews, issues and pull requests were excluded.
